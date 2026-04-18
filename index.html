@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>PeakQuest | Explore the World's Wonders</title>
+  <!-- Bootstrap 5 CSS + Icons + Google Fonts + jQuery -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      background-color: #fefcf5;
+    }
+
+    /* Navbar custom */
+    .navbar {
+      background-color: rgba(10, 25, 35, 0.92);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      color: #f9b23f !important;
+    }
+    .nav-link {
+      font-weight: 600;
+      color: #f8f9fa !important;
+      margin: 0 0.3rem;
+      transition: 0.2s;
+    }
+    .nav-link:hover {
+      color: #f9b23f !important;
+      transform: translateY(-2px);
+    }
+    .btn-outline-light {
+      border-width: 2px;
+    }
+
+    /* Hero Section - general travel vibe without Nanga Parbat */
+    .hero {
+      position: relative;
+      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), 
+                  url('https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center/cover;
+      background-size: cover;
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-top: 0;
+      border-bottom-left-radius: 2rem;
+      border-bottom-right-radius: 2rem;
+    }
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+      letter-spacing: -1px;
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      max-width: 700px;
+      margin: 1rem auto;
+    }
+    .btn-warning-custom {
+      background-color: #f9b23f;
+      border: none;
+      padding: 12px 34px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 40px;
+      transition: 0.3s;
+      color: #1e2a32;
+    }
+    .btn-warning-custom:hover {
+      background-color: #e09d2c;
+      transform: scale(1.02);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+    }
+
+    /* destination cards */
+    .dest-card {
+      border: none;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      background: white;
+      cursor: pointer;
+    }
+    .dest-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+    }
+    .dest-card img {
+      height: 240px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+    .dest-card:hover img {
+      transform: scale(1.05);
+    }
+    .card-body {
+      padding: 1.5rem;
+    }
+    .location-icon {
+      color: #f9b23f;
+      margin-right: 5px;
+    }
+    .btn-explore {
+      background: transparent;
+      border: 2px solid #f9b23f;
+      color: #1e2a32;
+      font-weight: 600;
+      border-radius: 40px;
+      padding: 6px 20px;
+      transition: 0.2s;
+    }
+    .btn-explore:hover {
+      background: #f9b23f;
+      color: white;
+    }
+
+    /* Featured destination highlight (replacing Nanga Parbat section) */
+    .feature-highlight {
+      background: linear-gradient(135deg, #1e2f3a 0%, #0f212e 100%);
+      border-radius: 2rem;
+      color: white;
+      padding: 3rem;
+      margin: 3rem 0;
+    }
+    .feature-img {
+      border-radius: 24px;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+    }
+
+    /* testimonial */
+    .testimonial-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      text-align: center;
+      box-shadow: 0 12px 20px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+    .testimonial-card i {
+      font-size: 2.5rem;
+      color: #f9b23f;
+      opacity: 0.6;
+    }
+
+    footer {
+      background: #0a1922;
+      color: #eef2f3;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      border-top-left-radius: 2rem;
+      border-top-right-radius: 2rem;
+    }
+    .social-icons a {
+      color: white;
+      font-size: 1.5rem;
+      margin: 0 12px;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .social-icons a:hover {
+      color: #f9b23f;
+      transform: translateY(-4px);
+    }
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero {
+        min-height: 85vh;
+      }
+      .feature-highlight {
+        padding: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-globe-asia me-2"></i>PeakQuest</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon bg-light rounded"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Stories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-2"><button class="btn btn-outline-light btn-sm rounded-pill px-3" id="exploreBtn">Explore <i class="fas fa-arrow-right ms-1"></i></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section - completely generic, no Nanga Parbat reference -->
+<section id="home" class="hero">
+  <div class="hero-content container">
+    <h1 class="display-3 fw-bold">Discover <span style="color:#f9b23f;">Your Next Adventure</span></h1>
+    <p class="lead">Unforgettable journeys, breathtaking landscapes, and the world's most iconic travel destinations await you.</p>
+    <a href="#destinations" class="btn btn-warning-custom mt-3"><i class="fas fa-compass me-2"></i>Start Exploring</a>
+  </div>
+</section>
+
+<!-- Popular Destinations Section (Grid) -->
+<div class="container my-5 pt-4" id="destinations">
+  <div class="text-center mb-5">
+    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"><i class="fas fa-globe-americas me-1"></i> Wanderlust picks</span>
+    <h2 class="display-5 fw-bold mt-3">Popular Travel Destinations</h2>
+    <p class="text-muted fs-5">Iconic escapes that redefine adventure and serenity</p>
+  </div>
+
+  <div class="row g-4">
+    <!-- Destination 1: Swiss Alps -->
+    <div class="col-md-6 col-lg-4">
+      <div class="dest-card card h-100">
+        <img src="https://images.pexels.com/photos/346529/pexels-photo-346529.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Swiss Alps">
+        <div class="card-body">
+          <h5 class="card-title fw-bold"><i class="fas fa-mountain location-icon"></i> Swiss Alps</h5>
+          <p class="card-text">Majestic peaks, charming villages, and world-class skiing. A paradise for nature lovers and adventurers.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-map-marker-alt text-warning"></i> Switzerland</span>
+            <button class="btn btn-explore btn-sm destination-alert" data-dest="Swiss Alps">Explore →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Destination 2: Santorini -->
+    <div class="col-md-6 col-lg-4">
+      <div class="dest-card card h-100">
+        <img src="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Santorini sunset">
+        <div class="card-body">
+          <h5 class="card-title fw-bold"><i class="fas fa-water location-icon"></i> Santorini</h5>
+          <p class="card-text">White-washed buildings with infinite blue Aegean sea. A romantic escape with volcanic beaches & iconic sunsets.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-map-marker-alt text-warning"></i> Cyclades, Greece</span>
+            <button class="btn btn-explore btn-sm destination-alert" data-dest="Santorini">Explore →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Destination 3: Machu Picchu -->
+    <div class="col-md-6 col-lg-4">
+      <div class="dest-card card h-100">
+        <img src="https://images.pexels.com/photos/3109807/pexels-photo-3109807.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Machu Picchu">
+        <div class="card-body">
+          <h5 class="card-title fw-bold"><i class="fas fa-landmark location-icon"></i> Machu Picchu</h5>
+          <p class="card-text">Ancient Incan citadel hidden in the Andes. Mystical energy, cloud forests and jaw-dropping ruins.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-map-marker-alt text-warning"></i> Cusco, Peru</span>
+            <button class="btn btn-explore btn-sm destination-alert" data-dest="Machu Picchu">Explore →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Destination 4: Banff National Park -->
+    <div class="col-md-6 col-lg-4">
+      <div class="dest-card card h-100">
+        <img src="https://images.pexels.com/photos/2166713/pexels-photo-2166713.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Lake Louise Banff">
+        <div class="card-body">
+          <h5 class="card-title fw-bold"><i class="fas fa-tree location-icon"></i> Banff National Park</h5>
+          <p class="card-text">Turquoise lakes, towering peaks & wildlife. Canada's crown jewel for outdoor lovers.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-map-marker-alt text-warning"></i> Alberta, Canada</span>
+            <button class="btn btn-explore btn-sm destination-alert" data-dest="Banff">Explore →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Destination 5: Maldives -->
+    <div class="col-md-6 col-lg-4">
+      <div class="dest-card card h-100">
+        <img src="https://images.pexels.com/photos/1128318/pexels-photo-1128318.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Maldives overwater">
+        <div class="card-body">
+          <h5 class="card-title fw-bold"><i class="fas fa-umbrella-beach location-icon"></i> Maldives</h5>
+          <p class="card-text">Crystal clear waters, luxury overwater villas & vibrant coral reefs — paradise on earth.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-map-marker-alt text-warning"></i> Indian Ocean</span>
+            <button class="btn btn-explore btn-sm destination-alert" data-dest="Maldives">Explore →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Destination 6: Northern Lights Iceland -->
+    <div class="col-md-6 col-lg-4">
+      <div class="dest-card card h-100">
+        <img src="https://images.pexels.com/photos/1933239/pexels-photo-1933239.jpeg?auto=compress&cs=tinysrgb&w=800" class="card-img-top" alt="Iceland aurora">
+        <div class="card-body">
+          <h5 class="card-title fw-bold"><i class="fas fa-snowflake location-icon"></i> Iceland</h5>
+          <p class="card-text">Land of fire and ice: volcanic landscapes, northern lights, and geothermal springs.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-map-marker-alt text-warning"></i> Reykjavik, Iceland</span>
+            <button class="btn btn-explore btn-sm destination-alert" data-dest="Iceland">Explore →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Featured Destination Section (replaces Nanga Parbat completely - now showcasing Patagonia) -->
+<div class="container" id="featured">
+  <div class="feature-highlight row align-items-center g-4">
+    <div class="col-lg-6">
+      <h2 class="display-6 fw-bold"><i class="fas fa-mountain-sun me-2 text-warning"></i> Patagonia – Untamed Wilderness</h2>
+      <p class="lead mt-3">Experience the raw, untouched beauty of <strong class="text-warning">Patagonia</strong> — a land of jagged peaks, turquoise lakes, and colossal glaciers.</p>
+      <p>Stretching across Chile and Argentina, Patagonia offers some of the most dramatic trekking routes on Earth. From the famous Torres del Paine to the Perito Moreno Glacier, adventure awaits at every turn.</p>
+      <ul class="list-unstyled mt-3">
+        <li><i class="fas fa-check-circle text-warning me-2"></i> Torres del Paine National Park</li>
+        <li><i class="fas fa-check-circle text-warning me-2"></i> Perito Moreno Glacier trekking</li>
+        <li><i class="fas fa-check-circle text-warning me-2"></i> Fitz Roy & Cerro Torre views</li>
+      </ul>
+      <button class="btn btn-warning-custom mt-2" id="featuredCta">Plan Your Trip <i class="fas fa-hiking"></i></button>
+    </div>
+    <div class="col-lg-6 text-center">
+      <img src="https://images.pexels.com/photos/2506182/pexels-photo-2506182.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Patagonia mountains and lakes" class="feature-img img-fluid">
+      <p class="mt-2 small text-white-50">Torres del Paine, Patagonia — a trekker's dream</p>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonials / Stories Section -->
+<div class="container my-5" id="testimonials">
+  <div class="text-center mb-5">
+    <h2 class="display-5 fw-bold">Traveler’s <span class="text-warning">Whispers</span></h2>
+    <p class="text-muted">Real stories from our community of adventurers</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="testimonial-card">
+        <i class="fas fa-quote-right"></i>
+        <p class="mt-3 fst-italic">“Patagonia stole my heart! The trekking routes were world-class and the views absolutely surreal.”</p>
+        <h6 class="fw-bold mt-2">— Elena Martinez</h6>
+        <div class="text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="testimonial-card">
+        <i class="fas fa-quote-right"></i>
+        <p class="mt-3 fst-italic">“The diversity of destinations — from Greek islands to Andean ruins — perfect curated selection.”</p>
+        <h6 class="fw-bold mt-2">— Liam O’Connor</h6>
+        <div class="text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="testimonial-card">
+        <i class="fas fa-quote-right"></i>
+        <p class="mt-3 fst-italic">“I booked the Swiss Alps tour through PeakQuest — seamless experience and unforgettable memories.”</p>
+        <h6 class="fw-bold mt-2">— Sophia Chen</h6>
+        <div class="text-warning"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact & Newsletter Section -->
+<div class="container mb-5" id="contact">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 bg-white p-4 p-md-5 rounded-4 shadow-sm">
+      <h3 class="fw-bold text-center mb-4"><i class="fas fa-paper-plane text-warning me-2"></i> Ready for Adventure?</h3>
+      <p class="text-center text-muted">Subscribe to receive exclusive travel deals & destination guides</p>
+      <form id="subscribeForm">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <input type="text" class="form-control form-control-lg rounded-pill" id="nameInput" placeholder="Your name" required>
+          </div>
+          <div class="col-md-6">
+            <input type="email" class="form-control form-control-lg rounded-pill" id="emailInput" placeholder="Email address" required>
+          </div>
+          <div class="col-12 text-center">
+            <button type="submit" class="btn btn-warning-custom px-5 rounded-pill"><i class="fas fa-envelope me-2"></i>Subscribe Now</button>
+          </div>
+        </div>
+        <div id="formMessage" class="text-center mt-3 fw-semibold"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container text-center">
+    <div class="social-icons mb-3">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p class="mb-0">&copy; 2025 PeakQuest — Explore Beyond Boundaries | Your Journey Starts Here</p>
+    <p class="mt-2 small"><i class="fas fa-camera"></i> Travel responsibly. Discover the world's most breathtaking destinations.</p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS + Popper + jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  $(document).ready(function(){
+    // Smooth scrolling for anchor links (jQuery animation)
+    $('a[href^="#"]').on('click', function(event) {
+      var target = $(this.getAttribute('href'));
+      if( target.length ) {
+        event.preventDefault();
+        $('html, body').stop().animate({
+          scrollTop: target.offset().top - 70
+        }, 800);
+      }
+    });
+
+    // "Explore" button in navbar scroll to destinations
+    $('#exploreBtn').click(function(){
+      $('html, body').animate({
+        scrollTop: $('#destinations').offset().top - 70
+      }, 700);
+    });
+
+    // Destination alert popup (jQuery interactive)
+    $('.destination-alert').click(function(){
+      let destName = $(this).data('dest');
+      let msgDiv = $('<div class="alert alert-warning alert-dismissible fade show position-fixed top-50 start-50 translate-middle shadow-lg rounded-pill" style="z-index: 9999; background:#1e2f3a; color:#f9b23f; border:none;" role="alert">✨ <strong>' + destName + '</strong> is calling! Start planning your journey now. <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button></div>');
+      $('body').append(msgDiv);
+      setTimeout(() => {
+        msgDiv.alert('close');
+      }, 2800);
+      msgDiv.on('closed.bs.alert', function () { $(this).remove(); });
+    });
+
+    // Featured destination CTA button (Patagonia)
+    $('#featuredCta').click(function(){
+      $('html, body').animate({ scrollTop: $('#contact').offset().top - 70 }, 600);
+      let patagoniaMsg = $('<div class="alert alert-success position-fixed top-0 end-0 m-3 shadow rounded-3" style="z-index:1100; background:#f9b23f; color:#1e2a32; font-weight:bold;">🏔️ Patagonia wilderness awaits! Fill the form to get expedition details.</div>');
+      $('body').append(patagoniaMsg);
+      setTimeout(() => { patagoniaMsg.fadeOut(500, function(){ $(this).remove(); }); }, 3000);
+    });
+
+    // Subscription form handling with jQuery
+    $('#subscribeForm').on('submit', function(e){
+      e.preventDefault();
+      let name = $('#nameInput').val().trim();
+      let email = $('#emailInput').val().trim();
+      if(name === "" || email === ""){
+        $('#formMessage').html('<span class="text-danger"><i class="fas fa-exclamation-circle"></i> Please fill both fields.</span>');
+        return;
+      }
+      if(!email.includes('@') || !email.includes('.')){
+        $('#formMessage').html('<span class="text-danger"><i class="fas fa-envelope-broken"></i> Enter a valid email address.</span>');
+        return;
+      }
+      $('#formMessage').html('<span class="text-success"><i class="fas fa-check-circle"></i> Thanks ' + name + '! Adventure awaits — check your inbox.</span>');
+      $('#subscribeForm')[0].reset();
+      setTimeout(() => { $('#formMessage').fadeOut(1000, function(){ $(this).html('').show(); }); }, 3000);
+    });
+
+    // Welcome toast on load
+    let welcomeToast = $('<div class="toast align-items-center text-bg-dark border-0 position-fixed bottom-0 start-0 m-3" role="alert" style="z-index:1050;" data-bs-autohide="true" data-bs-delay="3000"><div class="d-flex"><div class="toast-body"><i class="fas fa-globe text-warning"></i> Welcome to PeakQuest — Your gateway to global adventures.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>');
+      $('body').append(welcomeToast);
+      let bsToast = new bootstrap.Toast(welcomeToast[0]);
+      bsToast.show();
+  });
+</script>
+</body>
+</html>
